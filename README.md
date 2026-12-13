@@ -1,1 +1,143 @@
-# agrointel
+# AgroIntel AI
+
+**An experimental agricultural decision-support dashboard for exploring crop-health risks from environmental conditions.**
+
+AgroIntel AI is a Python application built with Gradio, pandas, Plotly, NumPy, and scikit-learn. It provides an interactive dashboard, a demonstration classifier for environmental risk exploration, and a clearly labelled leaf-image analysis interface.
+
+> **Project status: Prototype / educational demonstration.** The included classifier is trained on synthetically generated data. The image-diagnosis interface is not connected to a trained computer-vision model. Outputs must not be used as professional agronomic advice or as the basis for pesticide application.
+
+## Features
+
+- **Interactive dashboard:** explore the generated demonstration dataset and its class distribution and environmental patterns.
+- **Environmental diagnosis:** enter crop type, temperature, humidity, and soil moisture to obtain an experimental model prediction and a simple rule-based risk indicator.
+- **Leaf-image upload interface:** upload an image and receive an explicit notice about the current image-model integration status. The app does not invent a disease prediction.
+- **Reproducible demo data:** deterministic synthetic data generation for repeatable local experiments.
+- **Modular codebase:** UI, data generation, model training, and diagnostic logic are separated.
+- **Automated tests:** unit tests cover crop encoding, dataset generation, and prediction output structure.
+
+## Screenshots
+
+Add screenshots of the running application to `docs/screenshots/` and embed them here when available.
+
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Language | Python 3.10+ |
+| User interface | Gradio |
+| Data processing | pandas, NumPy |
+| Machine learning | scikit-learn (Random Forest) |
+| Visualisation | Plotly |
+| Testing | pytest |
+
+## Repository structure
+
+```text
+AgroIntel-AI/
+├── agrointel/
+│   ├── __init__.py
+│   ├── app.py             # Gradio interface
+│   ├── data.py            # Reproducible synthetic dataset
+│   ├── diagnostics.py     # Input validation and prediction logic
+│   └── model.py           # Model training and feature definitions
+├── tests/
+│   ├── test_data.py
+│   └── test_diagnostics.py
+├── docs/
+│   └── MODEL_CARD.md
+├── .gitignore
+├── LICENSE
+├── README.md
+├── requirements.txt
+└── run.py
+```
+
+## Quick start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/AgroIntel-AI.git
+cd AgroIntel-AI
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
+```powershell
+py -3.10 -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+python run.py
+```
+
+Open the local URL printed in the terminal (normally `http://127.0.0.1:7860`).
+
+To create a public Gradio share link, set `AGROINTEL_SHARE=true` before launching. Public links expose the running demo; do not use them with private or sensitive data.
+
+**Windows PowerShell**
+```powershell
+$env:AGROINTEL_SHARE="true"
+python run.py
+```
+
+**macOS / Linux**
+```bash
+AGROINTEL_SHARE=true python run.py
+```
+
+## Run tests
+
+```bash
+pytest -q
+```
+
+## How the demonstration model works
+
+1. `agrointel.data` generates synthetic records using predefined environmental ranges for a small set of crop/disease examples.
+2. `agrointel.model` encodes crop types using one fixed mapping shared by training and inference.
+3. A Random Forest classifier is fitted when the application starts.
+4. `agrointel.diagnostics` validates inputs, runs the model, and returns a prediction alongside a transparent rule-based environmental risk label.
+
+Because the training data is synthetic and generated from predefined ranges, the model is **not validated on field observations**. A high model score on this generated data would not establish real-world accuracy.
+
+## Image diagnosis status
+
+The original source used random selection to simulate leaf-disease predictions. That behaviour has been removed because random output is not image recognition. The current upload interface is intentionally labelled as awaiting a real computer-vision model.
+
+To implement genuine image diagnosis, add a separately trained and evaluated image classifier, define supported crop/disease classes, document the training dataset and its licence, and validate performance on independent field images before presenting predictions as diagnostic guidance.
+
+## Limitations and responsible use
+
+- Synthetic data is for software demonstration and experimentation only.
+- The classifier does not establish disease presence in a real crop.
+- Image uploads are not currently analysed by a computer-vision model.
+- Treatment suggestions are intentionally not generated by this prototype.
+- Real deployment requires representative, labelled field data, expert review, model evaluation, monitoring, and local agronomic guidance.
+
+See [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) for further details.
+
+## Contributing
+
+Issues and pull requests are welcome. For substantial changes, open an issue first to discuss the proposed feature or fix. Please include tests for changes to data processing or diagnostic logic.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
